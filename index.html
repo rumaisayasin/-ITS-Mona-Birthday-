@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Mona 🎂</title>
+<style>
+/* Body & Gradient Background */
+body {
+  margin:0;
+  font-family:'Arial',sans-serif;
+  overflow-x:hidden;
+  background: linear-gradient(270deg,#ffc0cb,#ffe4e1,#ffb6c1,#ff69b4,#fff0f5);
+  background-size:1000% 1000%;
+  animation: gradientBG 30s ease infinite;
+  scroll-behavior: smooth;
+}
+@keyframes gradientBG {0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+
+/* Sparkles & stars */
+.sparkle, .star {position:absolute;pointer-events:none;z-index:10;}
+.sparkle {color:#fff;font-size:16px;animation:sparkleAnim 2s linear infinite;}
+@keyframes sparkleAnim{0%,100%{opacity:0;}50%{opacity:1;}}
+.star{color:#ffeb3b;font-size:14px;animation:starAnim 3s linear infinite;}
+@keyframes starAnim{0%,100%{opacity:0;}50%{opacity:1;}}
+
+/* Header */
+header{text-align:center;padding:50px 20px;}
+header h1{font-size:72px;text-shadow:4px 4px 10px #ff69b4;margin-bottom:20px;}
+header p{font-size:24px;margin:10px 0;}
+
+/* Sections */
+.section{
+  max-width:900px;margin:40px auto;
+  background:rgba(255,240,245,0.9);border-radius:30px;
+  padding:40px;box-shadow:0 15px 30px rgba(255,105,180,0.3);
+  transition:transform 0.5s;
+}
+.section:hover{transform:translateY(-5px);}
+.section h2{text-align:center;font-size:38px;margin-bottom:20px;color:#ff1493;}
+.section p{font-size:20px;line-height:1.7;margin-bottom:15px;text-align:justify;}
+
+/* Cake, teddy, flowers */
+.cake,.teddy,.flowers{text-align:center;margin:20px 0;font-size:70px;}
+.candle{display:inline-block;animation:flicker 1s infinite;}
+@keyframes flicker{0%,100%{opacity:1;}50%{opacity:0.5;}}
+
+/* Balloons */
+.balloon{position:absolute;font-size:50px;animation: floatUp linear infinite;cursor:pointer;}
+@keyframes floatUp{0%{transform:translateY(100vh);}100%{transform:translateY(-20vh);}}
+
+/* Confetti */
+.confetti{position:fixed;width:10px;height:10px;top:0;border-radius:50%;animation:fall linear infinite;}
+@keyframes fall{0%{transform:translateY(-10px) rotate(0deg);}100%{transform:translateY(100vh) rotate(360deg);}}
+
+/* Hearts */
+.heart{position:absolute;font-size:30px;animation:rise 2s forwards;pointer-events:none;}
+@keyframes rise{0%{opacity:1;transform:translateY(0) scale(1);}100%{opacity:0;transform:translateY(-100px) scale(1.5);}}
+
+/* Footer */
+footer{text-align:center;padding:50px 20px;font-size:20px;color:#800080;}
+</style>
+</head>
+<body>
+
+<!-- Balloons -->
+<div class="balloon" style="left:5%;">🎈</div>
+<div class="balloon" style="left:25%;">🎈</div>
+<div class="balloon" style="left:50%;">🎈</div>
+<div class="balloon" style="left:75%;">🎈</div>
+<div class="balloon" style="left:90%;">🎈</div>
+
+<!-- Header -->
+<header>
+<h1>🎉 Happy Birthday Mona 🎉</h1>
+<p>You are my bestest sister 💖</p>
+<div class="cake">🎂<span class="candle">🕯️</span>🎂<span class="candle">🕯️</span>🎂<span class="candle">🕯️</span></div>
+<div class="flowers">🌸🌺🌷🌹🌼</div>
+<div class="teddy">🧸🧸</div>
+</header>
+
+<!-- Wishes Sections -->
+<div class="section">
+<h2>Special Wishes</h2>
+<p>Dear Mona, on your special day, I wish you happiness beyond measure and love beyond words. You are a blessing in my life, and I am grateful for every moment we share.</p>
+<p>May your life sparkle like stars, and may every dream you hold in your heart come true. Shine bright, dear sister! 💖</p>
+</div>
+
+<div class="section">
+<h2>Love & Happiness</h2>
+<p>Every laugh, every smile, every memory we share is precious to me. I hope this birthday brings you endless joy, beautiful surprises, and sweet moments that fill your heart with warmth. 🌸</p>
+<p>Keep smiling, keep shining, and always stay the amazing person you are. You deserve the world, Mona! 🎉</p>
+</div>
+
+<div class="section">
+<h2>Hugs & Cuddles</h2>
+<p>Sending you big hugs, teddy bear cuddles, and love overflowing. You are cherished, loved, and admired every single day. Happy Birthday once again! 🧸🎂</p>
+</div>
+
+<footer>With all my love 💕 from your sister Rumaisa 💖</footer>
+
+<!-- Scripts -->
+<script>
+// Confetti
+for(let i=0;i<120;i++){
+  let c=document.createElement("div");
+  c.classList.add("confetti");
+  c.style.left=Math.random()*100+"vw";
+  c.style.backgroundColor=`hsl(${Math.random()*360},100%,75%)`;
+  c.style.animationDuration=(Math.random()*3+2)+"s";
+  document.body.appendChild(c);
+}
+
+// Balloons random
+document.querySelectorAll('.balloon').forEach(b=>{
+  b.style.animationDuration=(Math.random()*5+5)+"s";
+  b.style.animationDelay=(Math.random()*5)+"s";
+  b.addEventListener('mouseenter', ()=>{ b.remove(); });
+});
+
+// Sparkles
+for(let i=0;i<80;i++){
+  let s=document.createElement("div");
+  s.classList.add("sparkle");
+  s.innerText="✨";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.fontSize=(Math.random()*20+10)+"px";
+  document.body.appendChild(s);
+}
+
+// Stars
+for(let i=0;i<50;i++){
+  let st=document.createElement("div");
+  st.classList.add("star");
+  st.innerText="⭐";
+  st.style.left=Math.random()*100+"vw";
+  st.style.top=Math.random()*50+"vh";
+  st.style.fontSize=(Math.random()*15+10)+"px";
+  document.body.appendChild(st);
+}
+
+// Hearts on click
+document.body.addEventListener('click', function(e){
+  const h=document.createElement('div');
+  h.className='heart';
+  h.style.left=e.pageX+'px';
+  h.style.top=e.pageY+'px';
+  h.innerText='💖';
+  document.body.appendChild(h);
+  setTimeout(()=>{ h.remove(); },2000);
+});
+
+// Candles flicker
+setInterval(()=>{
+  document.querySelectorAll('.candle').forEach(c=>{
+    c.style.opacity = Math.random()*0.5 +0.5;
+  });
+},300);
+</script>
+
+<!-- Background Music -->
+<audio autoplay loop>
+<source src="https://www.bensound.com/bensound-music/bensound-littleidea.mp3" type="audio/mpeg">
+</audio>
+
+</body>
+</html>
+
+
